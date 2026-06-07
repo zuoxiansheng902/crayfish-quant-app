@@ -1,0 +1,49 @@
+# ===========================================
+# CrayfishQuant — Python 依赖清单
+# ===========================================
+# 安装方式:
+#   pip install -r requirements.txt
+# ===========================================
+
+# ===== 核心框架 =====
+kivy>=2.3.0                   # 跨平台触控UI框架
+kivymd>=2.0.0                 # Material Design 组件库
+
+# ===== 量化计算 =====
+backtrader>=1.9.10.123        # 策略回测与实时执行引擎
+# 注意：不安装 vnpy，仅参考其架构设计思路
+# 以下 vnpy 相关依赖全部剔除：
+#   - PyQt5 (改用 Kivy)
+#   - tqsdk, rqdatac (不对接实盘)
+#   - pymongo, influxdb (改用 SQLite)
+
+# ===== 数据处理 =====
+akshare>=1.14.0               # A股/指数/ETF 公开行情数据接口
+pandas>=2.0.0                 # 数据分析
+numpy>=1.24.0                 # 数值计算
+
+# ===== 可选技指标 =====
+# TA-Lib>=0.4.28              # 技术指标库（需先安装C库，可选）
+
+# ===== 数据库 =====
+SQLAlchemy>=2.0.0             # ORM 框架
+# sqlite3 — Python 内置，无需安装
+
+# ===== 图表与图像 =====
+matplotlib>=3.8.0             # 图表生成（K线、收益曲线）
+pillow>=10.0.0                # 图像处理
+
+# ===== HTML 报表渲染 =====
+jinja2>=3.1.0                 # HTML 模板引擎
+
+# ===== 工具库 =====
+python-dateutil>=2.9.0        # 日期处理增强
+pytz>=2024.1                  # 时区处理
+requests>=2.31.0              # HTTP 请求（Akshare 依赖）
+lxml>=5.0.0                   # XML/HTML 解析（Akshare 依赖）
+beautifulsoup4>=4.12.0        # HTML 解析（Akshare 依赖）
+PyYAML>=6.0                   # YAML 配置文件解析
+
+# ===== 移动端打包（仅在开发环境安装，不打包进APK）=====
+# buildozer>=1.5.0            # APK 打包工具
+# Cython>=0.29.37             # Python→C 编译（python-for-android 自动管理）
