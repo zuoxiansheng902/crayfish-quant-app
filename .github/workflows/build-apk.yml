@@ -15,29 +15,12 @@ jobs:
       - name: 安装Buildozer依赖
         run: |
           sudo apt update
-          sudo apt install -y python3-pip python3-setuptools openjdk-17-jdk zip unzip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev
-          pip3 install buildozer cython
-
-      - name: 下载Android SDK/NDK
-        run: |
-          mkdir -p ~/Android
-          cd ~/Android
-          wget -q https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
-          unzip -q commandlinetools-linux-11076708_latest.zip
-          yes | cmdline-tools/bin/sdkmanager --sdk_root=$HOME/Android "platforms;android-30" "build-tools;34.0.0" "ndk;25.2.9519653" 2>&1 | tail -5
-
-      - name: 修改buildozer配置
-        run: |
-          echo "" >> buildozer.spec
-          echo "android.skip_update = True" >> buildozer.spec
-          echo "android.accept_sdk_license = True" >> buildozer.spec
+          sudo apt install -y python3-pip python3-setuptools openjdk-17-jdk zip unzip autoconf libtool pkg-config zlib1g-dev libncurses-dev cmake libffi-dev libssl-dev libltdl-dev
+          pip3 install buildozer cython virtualenv
 
       - name: 编译APK
         run: |
-          export ANDROIDSDK=$HOME/Android
-          export ANDROIDNDK=$HOME/Android/ndk/25.2.9519653
-          export ANDROID_HOME=$HOME/Android
-          buildozer android debug 2>&1 | tail -100
+          yes | buildozer android debug 2>&1 | tail -100
 
       - name: 上传APK
         uses: actions/upload-artifact@v4
