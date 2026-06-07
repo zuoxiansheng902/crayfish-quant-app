@@ -20,10 +20,12 @@ jobs:
 
       - name: 编译APK
         run: |
-          yes | buildozer android debug 2>&1 | tail -100
+          yes | buildozer android debug
 
       - name: 上传APK
         uses: actions/upload-artifact@v4
         with:
           name: CrayfishQuant-APK
-          path: bin/*.apk
+          path: |
+            bin/*.apk
+            *.apk
