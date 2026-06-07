@@ -1,20 +1,6 @@
-# -*- coding: utf-8 -*-
-"""
-Buildozer 打包配置
-==================
-将 CrayfishQuant 打包为 Android APK。
-仅用于个人本地安装，不做应用商店上架配置。
-
-使用方式:
-    1. 在 Linux/WSL2 环境中安装 buildozer:
-       pip install buildozer
-    
-    2. 运行打包:
-       buildozer android debug
-    
-    3. APK 输出位置:
-       ./bin/crayfish_quant-1.0.0-debug.apk
-"""
+# Buildozer 打包配置 for CrayfishQuant
+# 运行: buildozer android debug
+# APK: ./bin/crayfish_quant-1.0.0-debug.apk
 
 [app]
 title = "CrayfishQuant"
@@ -47,3 +33,5 @@ p4a.branch = develop
 # android.release = False
 # android.signature = False
 # android.entrypoint = 
+android.skip_update = True
+android.accept_sdk_license = True
