@@ -1,7 +1,9 @@
 name: 打包APK
 
 on:
-  workflow_dispatch:  # 手动触发（手机点一下）
+  workflow_dispatch:
+  push:
+    branches: [main, master]
 
 jobs:
   build:
@@ -22,9 +24,9 @@ jobs:
           cd ~/Android
           wget -q https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
           unzip -q commandlinetools-linux-11076708_latest.zip
-          yes | cmdline-tools/bin/sdkmanager --sdk_root=$HOME/Android "platforms;android-34" "build-tools;34.0.0" "ndk;25.2.9519653" 2>&1 | tail -5
+          yes | cmdline-tools/bin/sdkmanager --sdk_root=$HOME/Android "platforms;android-30" "build-tools;34.0.0" "ndk;25.2.9519653" 2>&1 | tail -5
 
-      - name: 修改buildozer配置（跳过下载SDK）
+      - name: 修改buildozer配置
         run: |
           echo "" >> buildozer.spec
           echo "android.skip_update = True" >> buildozer.spec
@@ -35,7 +37,7 @@ jobs:
           export ANDROIDSDK=$HOME/Android
           export ANDROIDNDK=$HOME/Android/ndk/25.2.9519653
           export ANDROID_HOME=$HOME/Android
-          buildozer android debug 2>&1 | tail -50
+          buildozer android debug 2>&1 | tail -100
 
       - name: 上传APK
         uses: actions/upload-artifact@v4
