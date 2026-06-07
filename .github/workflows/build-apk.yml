@@ -1,31 +1,34 @@
 name: 打包APK
-
-on:
-  workflow_dispatch:
-  push:
-    branches: [main, master]
+on: push
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: 下载代码
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: 安装Buildozer依赖
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Install dependencies
         run: |
           sudo apt update
-          sudo apt install -y python3-pip python3-setuptools openjdk-17-jdk zip unzip autoconf libtool pkg-config zlib1g-dev libncurses-dev cmake libffi-dev libssl-dev libltdl-dev
-          pip3 install buildozer cython virtualenv
+          sudo apt install -y git zip unzip openjdk-17-jdk autoconf automake libtool pkg-config cmake
+          pip install --upgrade pip
+          pip install buildozer cython kivy
 
-      - name: 编译APK
+      - name: Build APK with Buildozer
         run: |
-          yes | buildozer android debug
+          buildozer android debug 2>&1 | tee buildozer.log
 
-      - name: 上传APK
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: CrayfishQuant-APK
+          name: app-apk
           path: |
-            bin/*.apk
             *.apk
+            bin/*.apk
+            buildozer/android/platform/build-*/dists/*/bin/*.apk
+          retention-days: 7
