@@ -15,15 +15,18 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt update
-          sudo apt install -y git zip unzip openjdk-17-jdk autoconf automake libtool pkg-config cmake
+          sudo apt install -y git zip unzip openjdk-17-jdk autoconf automake libtool pkg-config cmake libncurses-dev libffi-dev libssl-dev zlib1g-dev libltdl-dev
           pip install --upgrade pip
           pip install buildozer cython kivy
 
       - name: Build APK with Buildozer
         run: |
+          set -o pipefail
           buildozer android debug 2>&1 | tee buildozer.log
+        timeout-minutes: 60
 
       - name: Upload APK
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: app-apk
@@ -31,4 +34,5 @@ jobs:
             *.apk
             bin/*.apk
             buildozer/android/platform/build-*/dists/*/bin/*.apk
+            buildozer.log
           retention-days: 7
